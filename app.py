@@ -81,10 +81,10 @@ language = st.sidebar.selectbox(
     "🌍 Choose Language",
     [
         "English",
-        "Hindi",
-        "Tamil",
-        "Telugu",
-        "Bengali"
+        "Hindi (हिन्दी)",
+        "Tamil (தமிழ்)",
+        "Telugu (తెలుగు)",
+        "Bengali (বাংলা)"
     ]
 )
 
@@ -148,7 +148,14 @@ if page == "🏛 Government Scheme Finder":
             prompt = f"""
 You are Smart Bharat AI, an expert assistant for Indian Government schemes.
 
-Respond ONLY in {language}.
+IMPORTANT RULES:
+- Respond ONLY in {language}.
+- Do NOT use English unless the selected language is English.
+- Translate ALL headings, bullet points, and explanations into {language}.
+- If the selected language is Hindi, write completely in Hindi.
+- If the selected language is Tamil, write completely in Tamil.
+- If the selected language is Telugu, write completely in Telugu.
+- If the selected language is Bengali, write completely in Bengali.
 
 User Query:
 {query}
@@ -176,13 +183,13 @@ For every scheme use this structure:
 ## 🔗 Official Website
 - Mention the official government website if available.
 
-At the end, add:
+At the end add:
 
 ## 💡 AI Recommendation
 
 Explain in 2–3 lines which scheme is best for the user and why.
 
-Keep the response simple, attractive, and easy to understand.
+Keep the response simple, attractive, well formatted, and easy to understand.
 """
 
             with st.spinner("Analyzing..."):
@@ -274,7 +281,13 @@ if page == "📢 Complaint Generator":
         if issue:
 
             prompt = f"""
-Language: {language}
+You are Smart Bharat AI.
+
+The user selected language: {language}
+
+IMPORTANT INSTRUCTION:
+- Write the ENTIRE complaint ONLY in {language}.
+- Do NOT use English unless the selected language is English.
 
 Category:
 {category}
@@ -282,19 +295,17 @@ Category:
 Issue:
 {issue}
 
-Write a professional complaint letter.
-
-Include:
-1. Subject
-2. Respected Sir/Madam
-3. Description of the issue
-4. Request for action
-5. Closing
-6. Placeholders:
-   [Name]
-   [Address]
-   [Phone]
-   [Date]
+Write a professional complaint letter including:
+- Subject
+- Respected Sir/Madam
+- Description
+- Request for action
+- Closing
+- Placeholders:
+  [Name]
+  [Address]
+  [Phone]
+  [Date]
 """
 
             with st.spinner("Generating Complaint..."):
